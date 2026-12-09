@@ -449,3 +449,37 @@ test('reports case mismatches without claiming use or degrading unrelated candid
     expect(report.assets[0]?.evidence[0]?.explanation).toBe('Reference casing differs from the asset path');
   });
 });
+
+test.each([false, true])('retains JSX background images with closed-world public policy %s', async closed => {
+  await withProject({
+    'package.json': '{"dependencies":{"vite":"*"}}',
+    'src/App.tsx': '<main style={{ background: "url(/hero.svg) center/cover, url(relative.svg)" }} />;',
+    'public/hero.svg': svg,
+    'public/old.svg': svg,
+    'public/relative.svg': svg,
+    ...(closed ? { 'unused.config.json': '{"workspaces":[{"root":".","closedWorldPublic":["public/**"]}]}' } : {})
+  }, async root => {
+    const report = await scan({ root, duplicates: false });
+    expect(report.complete).toBe(true);
+    expect(report.assets.map(result => [result.asset.id, result.status, result.evidence[0]?.code])).toEqual([
+      ['public/hero.svg', 'referenced', 'js.property'],
+      ['public/old.svg', closed ? 'candidate' : 'uncertain', closed ? undefined : 'public.external-unknown'],
+      ['public/relative.svg', 'uncertain', 'js.property']
+    ]);
+  });
+});
+
+test('unresolved JSX background shorthand is not negative evidence for public assets', async () => {
+  await withProject({
+    'package.json': '{"dependencies":{"vite":"*"}}',
+    'src/App.tsx': '<main style={{ background: `url(${pickImage()}) center/cover` }} />;',
+    'public/hero.svg': svg,
+    'unused.config.json': '{"workspaces":[{"root":".","closedWorldPublic":["public/**"]}]}'
+  }, async root => {
+    const report = await scan({ root, duplicates: false });
+    expect(report.assets[0]).toMatchObject({
+      status: 'uncertain',
+      evidence: [{ code: 'js.property', kind: 'pattern' }]
+    });
+  });
+});

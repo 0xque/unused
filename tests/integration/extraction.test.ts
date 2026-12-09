@@ -17,3 +17,17 @@ test('extracts CSS font and image-set URLs without reading source maps', () => {
   expect(result.issues).toEqual([]);
   expect(result.references.map(ref => ref.value)).toEqual(['./font.woff2', 'one.webp', 'two.webp']);
 });
+
+test('extracts every URL from a JSX background shorthand without treating paint values as paths', () => {
+  const value = "'linear-gradient(red, blue), url(/hero.svg) center/cover, image-set(\"/fallback.webp\" 2x)'";
+  const text = `<div style={({ 'background': ${value}, backgroundImage: 'url(/texture.svg)' })} />;`;
+  const result = extractJavaScript('App.tsx', text);
+  expect(result.issues).toEqual([]);
+  expect(result.references.map(ref => [ref.syntax, ref.mode, ref.value, text.slice(ref.start, ref.end)])).toEqual([
+    ['js.property', 'web-url', '/hero.svg', value],
+    ['js.property', 'web-url', '/fallback.webp', value],
+    ['js.property', 'web-url', '/texture.svg', "'url(/texture.svg)'"]
+  ]);
+  expect(extractJavaScript('App.tsx', '<div style={{ background: "#dadada" }} />;').references).toEqual([]);
+  expect(extractJavaScript('App.tsx', 'const profile = { background: lookup() };').references).toEqual([]);
+});
