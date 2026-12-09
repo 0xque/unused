@@ -1,0 +1,57 @@
+
+StartBootstrap--startbootstrap-agency dist
+
+  🚀 Assets Tracker - Cleanup unused assets
+
+- Loading configuration...
+✔ No unused assets found! Your project is clean. ✨
+
+assets-tracker exit 0
+Generated File Patterns: [
+  '**/*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}',
+  '*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}'
+]
+Found 0 image files
+Scanning 5 code files
+Code files found: [
+  'index.html',
+  'knip.json',
+  'package.json',
+  'css/styles.css',
+  'js/scripts.js'
+]
+No unused images found
+
+find-unused-images exit 0
+
+knip exit 0
+
+StartBootstrap--startbootstrap-clean-blog dist
+
+  🚀 Assets Tracker - Cleanup unused assets
+
+- Loading configuration...
+✔ No unused assets found! Your project is clean. ✨
+
+assets-tracker exit 0
+Generated File Patterns: [
+  '**/*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}',
+  '*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}'
+]
+Found 0 image files
+Scanning 8 code files
+Code files found: [
+  'about.html',
+  'contact.html',
+  'index.html',
+  'knip.json',
+  'package.json',
+  'post.html',
+  'css/styles.css',
+  'js/scripts.js'
+]
+No unused images found
+
+find-unused-images exit 0
+
+knip exit 0

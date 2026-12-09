@@ -1,0 +1,64 @@
+{
+  "repositories": [
+    {
+      "repo": "preactjs/preact-www",
+      "commit": "9bf32a4f9070875ce909139da30069700daae297",
+      "scope": ".",
+      "category": "Vite"
+    },
+    {
+      "repo": "vitejs/vite",
+      "commit": "f6409546af8c321e4c70bd8dbe2fa5391a529981",
+      "scope": "playground/assets",
+      "category": "Vite"
+    },
+    {
+      "repo": "nextjs/saas-starter",
+      "commit": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "scope": ".",
+      "category": "Next.js"
+    },
+    {
+      "repo": "vercel/commerce",
+      "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+      "scope": ".",
+      "category": "Next.js"
+    },
+    {
+      "repo": "leerob/next-mdx-blog",
+      "commit": "c9893c6bf4a53d21adf1df5bd4e0ca691a7eafc3",
+      "scope": ".",
+      "category": "Next.js"
+    },
+    {
+      "repo": "tailwindlabs/tailwindcss.com",
+      "commit": "7f92c2213315c195dae583d68752da4042da3ade",
+      "scope": ".",
+      "category": "Next.js"
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "commit": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "scope": "dist",
+      "category": "HTML/CSS"
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-clean-blog",
+      "commit": "1ebc4f8f3b6194335df237a2a7837955a5a4a9aa",
+      "scope": "dist",
+      "category": "HTML/CSS"
+    },
+    {
+      "repo": "taniarascia/takenote",
+      "commit": "e0eddbb9a21ae4cf4c4c7c183f29cfd666e08331",
+      "scope": ".",
+      "category": "React"
+    },
+    {
+      "repo": "alan2207/bulletproof-react",
+      "commit": "9506629ed003a561c6627735480cce4994244bb4",
+      "scope": "apps/react-vite",
+      "category": "React/Vite"
+    }
+  ]
+}

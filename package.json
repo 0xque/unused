@@ -1,0 +1,44 @@
+{
+  "name": "@0xque/unused",
+  "version": "0.1.0",
+  "description": "Find and explain frontend asset cleanup candidates.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "unused": "./dist/cli.js"
+  },
+  "exports": "./dist/index.js",
+  "files": [
+    "dist",
+    "docs",
+    "schema/*.schema.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "pretest": "npm run build",
+    "test:pack": "node tests/pack.mjs"
+  },
+  "dependencies": {
+    "commander": "13.1.0",
+    "jsonc-parser": "3.3.1",
+    "parse5": "7.3.0",
+    "picomatch": "4.0.7",
+    "postcss": "8.5.34",
+    "postcss-value-parser": "4.2.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "typescript": "5.9.3",
+    "unified": "11.0.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "@types/picomatch": "4.0.2",
+    "vitest": "4.1.12"
+  }
+}

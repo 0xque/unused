@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "assets-tracker": "1.0.2",
+    "find-unused-images": "1.2.0",
+    "knip": "6.54.0"
+  }
+}

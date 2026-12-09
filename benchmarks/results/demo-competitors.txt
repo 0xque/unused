@@ -1,0 +1,73 @@
+Vite demo
+
+  🚀 Assets Tracker - Cleanup unused assets
+
+- Loading configuration...
+
+Found 4 unused assets:
+
+NAME                 TYPE     SIZE         PATH
+share-card.svg       SVG      107 B        public/share-card.svg
+12.svg               SVG      107 B        public/avatars/12.svg
+logo-copy.svg        SVG      105 B        src/assets/logo-copy.svg
+old.svg              SVG      104 B        src/assets/old.svg
+
+ Potential Savings: 423 B
+
+
+assets-tracker exit 0
+Generated File Patterns: [
+  '**/*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}',
+  '*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}'
+]
+Found 0 image files
+Scanning 4 code files
+Code files found: [ 'index.html', 'knip.json', 'package.json', 'src/App.tsx' ]
+No unused images found
+
+find-unused-images exit 0
+Configuration hints (1)
+app/**/*  Refine knip.json → project pattern (no matches)
+
+knip exit 0
+
+Extended Next.js fixture with a font pair and malformed input
+
+  🚀 Assets Tracker - Cleanup unused assets
+
+- Loading configuration...
+
+Found 6 unused assets:
+
+NAME                 TYPE     SIZE         PATH
+icon.svg             SVG      105 B        app/icon.svg
+share-card.svg       SVG      107 B        public/share-card.svg
+12.svg               SVG      107 B        public/avatars/12.svg
+logo-copy.svg        SVG      105 B        src/assets/logo-copy.svg
+old.svg              SVG      104 B        src/assets/old.svg
+old.woff2            WOFF2    11 B         src/fonts/old.woff2
+
+ Potential Savings: 539 B
+
+
+assets-tracker exit 0
+Generated File Patterns: [
+  '**/*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}',
+  '*{.js,.jsx,.ts,.tsx,.vue,.svelte,.html,.css,.blade.php,.cshtml,.py,.rb,.php,.json}'
+]
+Found 0 image files
+Scanning 6 code files
+Code files found: [
+  'index.html',
+  'knip.json',
+  'package.json',
+  'src/App.tsx',
+  'src/broken.json',
+  'src/style.css'
+]
+Warning: Could not parse JSON file src/broken.json: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+No unused images found
+
+find-unused-images exit 0
+
+knip exit 0

@@ -1,0 +1,30 @@
+{
+  "node": "v26.13.0",
+  "logicalCorpusBytes": 1000000000,
+  "sparseZeroFilledCorpus": true,
+  "durationMs": 1592,
+  "phaseMs": {
+    "configuration": 4,
+    "inventory": 12,
+    "workspaces": 1,
+    "references": 0,
+    "duplicates": 1574,
+    "classification": 0
+  },
+  "processPeakRssKiB": 156404,
+  "duplicateGroup": {
+    "digest": "ce4e624c234000f7cf90e576f3794376753299e658a2ef48df61f1afcb4950fa",
+    "members": [
+      "asset-0.mp4",
+      "asset-1.mp4",
+      "asset-2.mp4",
+      "asset-3.mp4",
+      "asset-4.mp4",
+      "asset-5.mp4",
+      "asset-6.mp4",
+      "asset-7.mp4"
+    ],
+    "bytesEach": 125000000,
+    "redundantContentBytes": 875000000
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "assets": {
+    "public/avatars/12.svg": "uncertain",
+    "public/logo.svg": "uncertain",
+    "public/share-card.svg": "uncertain",
+    "src/assets/logo-copy.svg": "candidate",
+    "src/assets/logo.svg": "referenced",
+    "src/assets/old.svg": "candidate"
+  },
+  "duplicates": [["src/assets/logo-copy.svg", "src/assets/logo.svg"]]
+}

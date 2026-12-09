@@ -1,0 +1,69 @@
+{
+  "sourceFiles": 10000,
+  "assetFiles": 1000,
+  "node": "v26.13.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "cpu": "AMD Ryzen 7 7435HS",
+  "logicalCpus": 16,
+  "memoryBytes": 16565141504,
+  "durationsMs": [
+    1779,
+    1374,
+    1344,
+    1306,
+    1274
+  ],
+  "phasesMs": [
+    {
+      "configuration": 4,
+      "inventory": 739,
+      "workspaces": 1,
+      "references": 1028,
+      "duplicates": 0,
+      "classification": 5
+    },
+    {
+      "configuration": 2,
+      "inventory": 581,
+      "workspaces": 1,
+      "references": 789,
+      "duplicates": 0,
+      "classification": 2
+    },
+    {
+      "configuration": 0,
+      "inventory": 567,
+      "workspaces": 0,
+      "references": 775,
+      "duplicates": 0,
+      "classification": 2
+    },
+    {
+      "configuration": 1,
+      "inventory": 549,
+      "workspaces": 0,
+      "references": 754,
+      "duplicates": 0,
+      "classification": 1
+    },
+    {
+      "configuration": 0,
+      "inventory": 532,
+      "workspaces": 0,
+      "references": 740,
+      "duplicates": 0,
+      "classification": 1
+    }
+  ],
+  "medianMs": 1344,
+  "p95Ms": 1779,
+  "processPeakRssKiB": 210016,
+  "counts": {
+    "assets": 1000,
+    "referenced": 800,
+    "protected": 0,
+    "uncertain": 0,
+    "candidate": 200
+  }
+}

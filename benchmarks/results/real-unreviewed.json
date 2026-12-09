@@ -1,0 +1,272 @@
+{
+  "node": "v26.13.0",
+  "platform": "linux",
+  "medianMs": 108.5,
+  "p95Ms": 2879,
+  "tally": {
+    "assets": 580,
+    "complete": 6,
+    "uncertain": 371,
+    "candidates": 0
+  },
+  "uncertainFraction": 0.6396551724137931,
+  "reviewed": null,
+  "processPeakRssKiB": 304284,
+  "observations": [
+    {
+      "repo": "preactjs/preact-www",
+      "commit": "9bf32a4f9070875ce909139da30069700daae297",
+      "scope": ".",
+      "category": "Vite",
+      "durationMs": 2879,
+      "phaseMs": {
+        "configuration": 3,
+        "inventory": 104,
+        "workspaces": 15,
+        "references": 2754,
+        "duplicates": 0,
+        "classification": 1
+      },
+      "complete": false,
+      "counts": {
+        "assets": 99,
+        "referenced": 0,
+        "protected": 0,
+        "uncertain": 99,
+        "candidate": 0
+      },
+      "diagnostics": {
+        "html.parse": 66,
+        "reference.unsupported": 3,
+        "workspace.custom-config": 1
+      }
+    },
+    {
+      "repo": "vitejs/vite",
+      "commit": "f6409546af8c321e4c70bd8dbe2fa5391a529981",
+      "scope": "playground/assets",
+      "category": "Vite",
+      "durationMs": 118,
+      "phaseMs": {
+        "configuration": 1,
+        "inventory": 42,
+        "workspaces": 1,
+        "references": 74,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 21,
+        "referenced": 18,
+        "protected": 0,
+        "uncertain": 3,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    },
+    {
+      "repo": "nextjs/saas-starter",
+      "commit": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "scope": ".",
+      "category": "Next.js",
+      "durationMs": 99,
+      "phaseMs": {
+        "configuration": 1,
+        "inventory": 30,
+        "workspaces": 3,
+        "references": 65,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 1,
+        "referenced": 0,
+        "protected": 1,
+        "uncertain": 0,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    },
+    {
+      "repo": "vercel/commerce",
+      "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+      "scope": ".",
+      "category": "Next.js",
+      "durationMs": 83,
+      "phaseMs": {
+        "configuration": 1,
+        "inventory": 26,
+        "workspaces": 1,
+        "references": 54,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 2,
+        "referenced": 0,
+        "protected": 1,
+        "uncertain": 1,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    },
+    {
+      "repo": "leerob/next-mdx-blog",
+      "commit": "c9893c6bf4a53d21adf1df5bd4e0ca691a7eafc3",
+      "scope": ".",
+      "category": "Next.js",
+      "durationMs": 34,
+      "phaseMs": {
+        "configuration": 0,
+        "inventory": 22,
+        "workspaces": 1,
+        "references": 10,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": false,
+      "counts": {
+        "assets": 0,
+        "referenced": 0,
+        "protected": 0,
+        "uncertain": 0,
+        "candidate": 0
+      },
+      "diagnostics": {
+        "source.unsupported": 4,
+        "workspace.custom-config": 1
+      }
+    },
+    {
+      "repo": "tailwindlabs/tailwindcss.com",
+      "commit": "7f92c2213315c195dae583d68752da4042da3ade",
+      "scope": ".",
+      "category": "Next.js",
+      "durationMs": 465,
+      "phaseMs": {
+        "configuration": 5,
+        "inventory": 114,
+        "workspaces": 2,
+        "references": 342,
+        "duplicates": 0,
+        "classification": 3
+      },
+      "complete": false,
+      "counts": {
+        "assets": 412,
+        "referenced": 151,
+        "protected": 4,
+        "uncertain": 257,
+        "candidate": 0
+      },
+      "diagnostics": {
+        "reference.unsupported": 1,
+        "source.unsupported": 263,
+        "svg.unsupported-xml": 1,
+        "workspace.custom-config": 1
+      }
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "commit": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "scope": "dist",
+      "category": "HTML/CSS",
+      "durationMs": 67,
+      "phaseMs": {
+        "configuration": 0,
+        "inventory": 24,
+        "workspaces": 0,
+        "references": 42,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 22,
+        "referenced": 22,
+        "protected": 0,
+        "uncertain": 0,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-clean-blog",
+      "commit": "1ebc4f8f3b6194335df237a2a7837955a5a4a9aa",
+      "scope": "dist",
+      "category": "HTML/CSS",
+      "durationMs": 49,
+      "phaseMs": {
+        "configuration": 0,
+        "inventory": 21,
+        "workspaces": 0,
+        "references": 27,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 6,
+        "referenced": 6,
+        "protected": 0,
+        "uncertain": 0,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    },
+    {
+      "repo": "taniarascia/takenote",
+      "commit": "e0eddbb9a21ae4cf4c4c7c183f29cfd666e08331",
+      "scope": ".",
+      "category": "React",
+      "durationMs": 159,
+      "phaseMs": {
+        "configuration": 1,
+        "inventory": 38,
+        "workspaces": 1,
+        "references": 119,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": false,
+      "counts": {
+        "assets": 13,
+        "referenced": 5,
+        "protected": 0,
+        "uncertain": 8,
+        "candidate": 0
+      },
+      "diagnostics": {
+        "html.parse": 1,
+        "source.unsupported": 19
+      }
+    },
+    {
+      "repo": "alan2207/bulletproof-react",
+      "commit": "9506629ed003a561c6627735480cce4994244bb4",
+      "scope": "apps/react-vite",
+      "category": "React/Vite",
+      "durationMs": 123,
+      "phaseMs": {
+        "configuration": 0,
+        "inventory": 37,
+        "workspaces": 2,
+        "references": 83,
+        "duplicates": 0,
+        "classification": 0
+      },
+      "complete": true,
+      "counts": {
+        "assets": 4,
+        "referenced": 1,
+        "protected": 0,
+        "uncertain": 3,
+        "candidate": 0
+      },
+      "diagnostics": {}
+    }
+  ]
+}
