@@ -43,6 +43,16 @@ function supportedGlobOptions(node: ts.Expression) {
     : (key === 'import' || key === 'query') && ts.isStringLiteral(value));
 }
 
+function isInlineJsxStyle(object: ts.Node) {
+  if (!ts.isObjectLiteralExpression(object)) return false;
+  let node: ts.Node = object;
+  while (ts.isParenthesizedExpression(node.parent) || ts.isAsExpression(node.parent) ||
+         ts.isSatisfiesExpression(node.parent)) node = node.parent;
+  const initializer = node.parent;
+  return ts.isJsxExpression(initializer) && ts.isJsxAttribute(initializer.parent) &&
+    ts.isIdentifier(initializer.parent.name) && initializer.parent.name.text === 'style';
+}
+
 export function extractJavaScript(file: string, text: string, customProps: string[] = []): Extraction {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   const diagnostics = (source as ts.SourceFile & { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? [];
@@ -82,9 +92,9 @@ export function extractJavaScript(file: string, text: string, customProps: strin
   }
   const shadowed = (name: string) => globalNames.has(name) && bindingCounts.has(name);
 
-  function emit(expression: ts.Expression, syntax: string, mode: ReferenceMode, list = false) {
+  function emit(expression: ts.Expression, syntax: string, mode: ReferenceMode, list = false,
+    value = literal(expression, constants)) {
     consumed.add(expression);
-    const value = literal(expression, constants);
     const dynamic = value.includes(wildcard);
     for (const item of list && !dynamic ? srcset(value) : [value]) {
       references.push({
@@ -95,16 +105,22 @@ export function extractJavaScript(file: string, text: string, customProps: strin
     }
   }
 
-  function emitProp(name: string, expression: ts.Expression, syntax: string) {
-    if (name === 'backgroundImage') {
+  function emitProp(name: string, expression: ts.Expression, syntax: string, inlineBackground = false) {
+    if (name === 'backgroundImage' || inlineBackground) {
       const value = literal(expression, constants);
       if (!value.includes(wildcard)) {
         consumed.add(expression);
-        const css = extractCss(`x{background-image:${value}}`);
+        const property = inlineBackground ? 'background' : 'background-image';
+        const css = extractCss(`x{${property}:${value}}`);
         references.push(...css.references.map(ref => ({
           ...ref, syntax, start: expression.getStart(source), end: expression.end
         })));
         issues.push(...css.issues.map(issue => ({ ...issue, offset: expression.getStart(source) })));
+        return;
+      }
+      if (inlineBackground) {
+        // A runtime CSS fragment could supply the URL or the entire declaration value.
+        emit(expression, syntax, 'web-url', false, wildcard);
         return;
       }
     }
@@ -151,11 +167,14 @@ export function extractJavaScript(file: string, text: string, customProps: strin
         emitProp(node.name.text, expression, 'jsx.attribute');
       }
     }
-    if (ts.isPropertyAssignment(node) && (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
-        props.has(node.name.text)) {
-      const value = literal(node.initializer, constants);
-      if (value !== wildcard || node.name.text === 'backgroundImage' || customProps.includes(node.name.text)) {
-        emitProp(node.name.text, node.initializer, 'js.property');
+    if (ts.isPropertyAssignment(node) && (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))) {
+      const name = node.name.text;
+      const inlineBackground = name === 'background' && isInlineJsxStyle(node.parent);
+      if (inlineBackground || props.has(name)) {
+        const value = literal(node.initializer, constants);
+        if (inlineBackground || value !== wildcard || name === 'backgroundImage' || customProps.includes(name)) {
+          emitProp(name, node.initializer, 'js.property', inlineBackground);
+        }
       }
     }
     if (!consumed.has(node) && (ts.isStringLiteralLike(node) || ts.isTemplateExpression(node))) {
